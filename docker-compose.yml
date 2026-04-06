@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+
+  # ── Agentic client (OpenAI LLM) ───────────────────────────────────────────
+  agent:
+    build: .
+    command: python agent/agent.py
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - MCP_WORKSPACE=/app/workspace
+      - MCP_DB_PATH=/app/workspace/data.db
+    volumes:
+      - mcp_workspace:/app/workspace
+
+volumes:
+  mcp_workspace:
